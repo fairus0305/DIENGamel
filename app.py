@@ -8,7 +8,9 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 app = Flask(__name__, static_folder="public/static", static_url_path="/static")
 
 # Di Vercel, nilai ini diisi lewat Environment Variables
-DATABASE_URL = os.environ.get("DATABASE_URL")  # kosong = pakai SQLite
+# Terima DATABASE_URL, juga yang berawalan seperti DIENG_DB_DATABASE_URL
+DATABASE_URL = os.environ.get("DATABASE_URL") or next(
+    (nilai for nama, nilai in os.environ.items() if nama.endswith("_DATABASE_URL")), None)
 ONLINE = bool(os.environ.get("VERCEL"))
 if ONLINE and not (DATABASE_URL and os.environ.get("SECRET_KEY")
                    and os.environ.get("ADMIN_PASSWORD")):
