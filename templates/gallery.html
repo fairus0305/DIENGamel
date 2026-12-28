@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<main>
+  <h1>Galeri</h1>
+  <div class="grid">
+    {% for file, judul in galeri %}
+    <figure><img src="{{ url_for('static', filename='images/' + file) }}" alt="{{ judul }}">
+      <figcaption>{{ judul }}</figcaption></figure>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

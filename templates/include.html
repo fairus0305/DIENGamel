@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<main>
+  <h1>Include</h1>
+  <div class="grid">
+    <div class="kotak"><h2>Sudah termasuk harga</h2>
+      <ul>{% for item in termasuk %}<li>{{ item }}</li>{% endfor %}</ul></div>
+    <div class="kotak tambahan"><h2>Tambahan berbayar</h2>
+      <ul>{% for t in tambahan %}<li>{{ t.nama }}: {{ t.harga|rupiah }}</li>{% endfor %}</ul>
+      <p>Tulis di kolom catatan saat booking. Biayanya belum masuk total.</p></div>
+  </div>
+</main>
+{% endblock %}

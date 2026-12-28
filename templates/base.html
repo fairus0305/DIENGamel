@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ info.nama }}{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <a class="logo" href="{{ url_for('index') }}">🌿 {{ info.nama }}</a>
+    <button id="tombol-menu" aria-label="Buka menu">☰</button>
+    <div id="menu">
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('about') }}">Tentang Kami</a>
+      <a href="{{ url_for('about') }}#fasilitas">Fasilitas</a>
+      <a href="{{ url_for('include') }}">Include</a>
+      <a href="{{ url_for('gallery') }}">Galeri</a>
+      <a class="btn" href="{{ url_for('booking') }}">Booking</a>
+    </div>
+  </nav>
+  <!-- Notifikasi -->
+  {% for jenis, pesan in get_flashed_messages(with_categories=true) %}
+    <p class="notif {{ jenis }}" role="alert">{{ pesan }}</p>
+  {% endfor %}
+  {% block content %}{% endblock %}
+  <footer>{{ info.nama }}<br>{{ info.lokasi }}<br>WhatsApp {{ info.whatsapp }}<br>
+    <a href="{{ url_for('admin_dashboard') }}">Admin</a></footer>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="sempit">
+  <h1>Konfirmasi Pemesanan</h1>
+  <table>
+    <tr><th>Kode</th><td>#{{ b.id }}</td></tr><tr><th>Nama</th><td>{{ b.nama }}</td></tr>
+    <tr><th>WhatsApp</th><td>{{ b.whatsapp }}</td></tr><tr><th>Email</th><td>{{ b.email }}</td></tr>
+    <tr><th>Check-in</th><td>{{ b.checkin }}</td></tr><tr><th>Check-out</th><td>{{ b.checkout }}</td></tr>
+    <tr><th>Tamu</th><td>{{ b.tamu }}</td></tr><tr><th>Paket</th><td>{{ b.paket }}</td></tr>
+    <tr><th>Total</th><td>{{ b.total|rupiah }}</td></tr><tr><th>Catatan</th><td>{{ b.catatan or '-' }}</td></tr>
+    <tr><th>Status</th><td>{{ b.status }}</td></tr>
+  </table>
+  <p>Hubungi {{ info.whatsapp }} untuk pembayaran dan konfirmasi.</p>
+</main>
+{% endblock %}

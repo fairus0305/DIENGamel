@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<main>
+  <h1>Dashboard Admin</h1>
+  <p><a href="{{ url_for('admin_logout') }}">Logout</a></p>
+  {% if detail %}
+  <div class="kotak"><h2>Detail pesanan #{{ detail.id }}</h2>
+    {% for kolom in detail.keys() %}<p><b>{{ kolom }}:</b> {{ detail[kolom] }}</p>{% endfor %}
+    <a href="{{ url_for('admin_dashboard') }}">Tutup</a></div>
+  {% endif %}
+  <h2>Data pemesanan</h2>
+  <div class="geser"><table>
+    <tr><th>ID</th><th>Nama</th><th>Tanggal</th><th>Paket</th><th>Status</th><th>Aksi</th></tr>
+    {% for b in bookings %}
+    <tr><td>{{ b.id }}</td><td>{{ b.nama }}</td><td>{{ b.checkin }} s.d. {{ b.checkout }}</td><td>{{ b.paket }}</td>
+      <td><form method="post" action="{{ url_for('ubah_status', id_booking=b.id) }}">
+        <select name="status">{% for s in status_list %}<option {% if s == b.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+        <button>Simpan</button></form></td>
+      <td><a href="{{ url_for('admin_dashboard', detail=b.id) }}">Detail</a>
+        <form method="post" class="form-hapus" action="{{ url_for('hapus_booking', id_booking=b.id) }}"><button>Hapus</button></form></td></tr>
+    {% else %}<tr><td colspan="6">Belum ada pemesanan.</td></tr>{% endfor %}
+  </table></div>
+  {# Satu baris = satu form. Baris paling bawah untuk menambah data baru #}
+  {% for judul, jenis, daftar in [('Paket penginapan', 'packages', paket), ('Opsi tambahan', 'extras', tambahan)] %}
+  <h2>{{ judul }}</h2>
+  {% for o in daftar|list + [none] %}
+  <form method="post" action="{{ url_for('simpan_opsi', jenis=jenis) }}" class="baris kotak">
+    <input type="hidden" name="id" value="{{ o.id if o else '' }}">
+    <label>Nama <input name="nama" value="{{ o.nama if o else '' }}" required></label>
+    <label>Harga (Rp) <input type="number" name="harga" min="1" value="{{ o.harga if o else '' }}" required></label>
+    {% if jenis == 'packages' %}<label>Maks. tamu <input type="number" name="maks_tamu" min="1" value="{{ o.maks_tamu if o else '' }}" required></label>{% endif %}
+    <button name="aksi" value="simpan">{{ 'Simpan' if o else 'Tambah' }}</button>
+    {% if o %}<button name="aksi" value="hapus" formnovalidate onclick="return confirm('Hapus data ini?')">Hapus</button>{% endif %}
+  </form>
+  {% endfor %}
+  {% endfor %}
+</main>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="sempit">
+  <h1>Booking</h1>
+  <form method="post" class="kotak">
+    <label>Nama lengkap <input name="nama" value="{{ f.nama }}" required></label>
+    <label>Nomor WhatsApp <input type="tel" name="whatsapp" value="{{ f.whatsapp }}" pattern="[0-9+ \-]{9,16}" required></label>
+    <label>Email <input type="email" name="email" value="{{ f.email }}" required></label>
+    <label>Tanggal check-in <input type="date" id="checkin" name="checkin" min="{{ hari_ini }}" value="{{ f.checkin }}" required></label>
+    <label>Tanggal check-out <input type="date" id="checkout" name="checkout" min="{{ hari_ini }}" value="{{ f.checkout }}" required></label>
+    <label>Jumlah tamu <input type="number" name="tamu" min="1" max="{{ paket|map(attribute='maks_tamu')|max if paket else 1 }}" value="{{ f.tamu }}" required></label>
+    <label>Paket penginapan
+      <select name="paket" required>
+        {% for p in paket %}<option value="{{ p.id }}" {% if f.paket == p.id|string %}selected{% endif %}>{{ p.nama }} - {{ p.harga|rupiah }} (maks. {{ p.maks_tamu }})</option>{% endfor %}
+      </select></label>
+    <label>Catatan tambahan <textarea name="catatan" rows="3">{{ f.catatan }}</textarea></label>
+    <button class="btn">Kirim Pemesanan</button>
+  </form>
+</main>
+{% endblock %}

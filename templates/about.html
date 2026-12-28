@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<main>
+  <section class="belah">
+    <img src="{{ url_for('static', filename='images/interior.jpg') }}" alt="Interior cabin">
+    <div><h1>Tentang {{ info.nama }}</h1><p>{{ info.deskripsi }}</p></div>
+  </section>
+  <h2 id="fasilitas">Detail dan fasilitas</h2>
+  <table>
+    <tr><th>Lokasi</th><td>{{ info.lokasi }}</td></tr>
+    <tr><th>Kapasitas maksimal</th><td>{{ info.kapasitas }} orang</td></tr>
+    <tr><th>Jumlah kamar</th><td>{{ info.kamar }} kamar</td></tr>
+    <tr><th>Check-in</th><td>{{ info.checkin }}</td></tr>
+    <tr><th>Check-out</th><td>{{ info.checkout }}</td></tr>
+    {% for p in paket %}<tr><th>{{ p.nama }}</th><td>{{ p.harga|rupiah }} / malam (maks. {{ p.maks_tamu }} tamu)</td></tr>{% endfor %}
+  </table>
+  <p><a class="btn" href="{{ url_for('include') }}">Lihat yang termasuk</a></p>
+</main>
+{% endblock %}

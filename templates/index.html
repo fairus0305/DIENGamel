@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% macro foto(nama) %}{{ url_for('static', filename='images/' + nama) }}{% endmacro %}
+{% block content %}
+<header class="hero" style="background-image:linear-gradient(rgba(10,35,20,.15),rgba(10,35,20,.75)),url('{{ foto('cabin.jpg') }}')">
+  <h1>Welcome to Dieng Amel Cabin</h1>
+  <p>{{ info.deskripsi }}</p>
+  <div class="lekuk">
+    <a class="btn" href="{{ url_for('booking') }}">Pesan Sekarang</a>
+    <a class="btn panah" href="{{ url_for('booking') }}" aria-label="Ke halaman booking">→</a>
+  </div>
+</header>
+<main>
+  <h2 class="judul">Menginap hangat<br>di pegunungan Dieng</h2>
+  <div class="grid">
+    <img class="foto" src="{{ foto('interior.jpg') }}" alt="Interior cabin">
+    <div class="kotak gelap"><span class="angka">{{ info.kapasitas }}</span><h3>Tamu maksimal</h3><p>Pas untuk keluarga atau teman.</p></div>
+    <img class="foto" src="{{ foto('around.jpg') }}" alt="Area sekitar cabin">
+    <div class="kotak muda"><span class="angka">{{ info.kamar }}</span><h3>Kamar tidur</h3><p>Lengkap dengan perlengkapan tidur.</p></div>
+  </div>
+  <section class="belah">
+    <img src="{{ foto('view.jpg') }}" alt="Pemandangan Dieng">
+    <div><h2>Kenapa menginap di sini</h2>
+      {% for judul, isi in keunggulan %}<div class="kotak muda"><h3>{{ judul }}</h3><p>{{ isi }}</p></div>{% endfor %}
+    </div>
+  </section>
+  <h2 class="judul">Pilihan paket</h2>
+  <div class="grid">
+    {% for p in paket %}<div class="kotak {{ loop.cycle('muda', 'gelap', 'muda') }}"><h3>{{ p.nama }}</h3>
+      <span class="angka">{{ p.harga|rupiah }}</span><p>per malam, maks. {{ p.maks_tamu }} tamu</p></div>{% endfor %}
+  </div>
+</main>
+{% endblock %}
